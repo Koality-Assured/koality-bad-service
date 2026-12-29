@@ -1,0 +1,13 @@
+# Local build/test artifacts
+node_modules/
+dist/
+build/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.db
+*.exe
+
+# Local runtime state (never commit local runs)
+*.local/
+localbench-data/

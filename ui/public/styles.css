@@ -1,0 +1,14 @@
+:root { color-scheme: light; }
+body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 52rem; padding: 0 1rem; color: #222; }
+header h1 { font-size: 1.4rem; }
+.warning { color: #8a5300; background: #fff7e0; border: 1px solid #e7d193; padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.9rem; }
+main section { border: 1px solid #ddd; border-radius: 6px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+h2 { font-size: 1.05rem; margin-top: 0; }
+ul { list-style: none; padding-left: 0; }
+li { padding: 0.35rem 0; border-bottom: 1px dotted #eee; }
+.meta { color: #777; font-size: 0.85rem; }
+.empty { color: #999; font-style: italic; }
+blockquote { margin: 0.5rem 0; padding: 0.5rem 0.75rem; background: #f6f8fa; border-left: 3px solid #ccc; }
+button { margin-left: 0.5rem; }
+input, button { font: inherit; padding: 0.25rem 0.5rem; }
+.status { color: #0b5cad; font-weight: 600; }

@@ -1,0 +1,41 @@
+{
+  "note": "Synthetic sample documents for local review training. Every record below is fabricated; nothing here describes a real product, facility, person, or event.",
+  "samples": [
+    {
+      "id": "sample-001",
+      "title": "Widget press batch 42 inspection notes",
+      "category": "manufacturing",
+      "text": "Shift lead notes for widget press batch 42. The third press station ran two degrees warmer than the training baseline for eleven minutes. Nozzle assembly B was replaced after the warm-up drill. Operators completed the end-of-shift checklist and logged the temperature excursion in the fictional plant ledger. Batch 42 passed the final visual check with one cosmetic mark on unit 7, which was set aside for the trainer's demo shelf."
+    },
+    {
+      "id": "sample-002",
+      "title": "Warehouse bay 7 cycle-count worksheet",
+      "category": "logistics",
+      "text": "Cycle count worksheet for warehouse bay 7. Pallet rows A through F were counted during the Tuesday practice window. Row D showed a two-carton difference against the practice ledger, traced to a mislabeled training pallet. The count team re-tallied row D and matched the practice ledger exactly. Forklift lane markings in bay 7 were repainted last month, and the safety walk found no blocked exits."
+    },
+    {
+      "id": "sample-003",
+      "title": "Cafe register drawer log, training day 3",
+      "category": "retail",
+      "text": "Register drawer log for the training cafe, day three. The morning float was counted twice by two trainees and matched the practice slip. A trainer demonstrated the void-sale workflow on a synthetic order. The closing count was short by one fictional coin, which the trainer later found under the receipt printer. Trainees practiced the deposit-bag seal drill and signed the practice log."
+    },
+    {
+      "id": "sample-004",
+      "title": "Greenhouse irrigation audit, plot C",
+      "category": "agronomy",
+      "text": "Irrigation audit notes for greenhouse plot C. Drip lines 1 through 12 were flushed during the scheduled practice cycle. Line 9 showed reduced flow because of a bent training fitting, replaced on the spot. Soil probes recorded moisture within the practice band for all plots. The audit sheet was signed by the shift trainer and filed in the fictional operations binder."
+    },
+    {
+      "id": "sample-005",
+      "title": "Help desk ticket drill summary, week 6",
+      "category": "support",
+      "text": "Help desk drill summary for week six of the training cycle. Trainees handled thirty-two synthetic tickets about a fictional printer fleet. Average first response time in the drill was under six minutes. One ticket about a phantom paper jam became the coaching example for photographing the tray before clearing it. The drill closed with a review of the escalation checklist and a practice page to the fictional on-call lead."
+    },
+    {
+      "id": "sample-006",
+      "title": "Bakery oven calibration record, line 2",
+      "category": "food",
+      "text": "Calibration record for bakery line 2 deck ovens. Ovens one and two were checked against the practice reference thermometer and found within two degrees. Oven three door gasket was flagged for the fictional maintenance queue. The trainer walked trainees through the cooldown checklist and logged the calibration in the practice binder. No product was baked during this drill."
+    }
+  ]
+}

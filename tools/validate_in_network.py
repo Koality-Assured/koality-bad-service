@@ -36,16 +36,18 @@ HEADERS = {
 }
 
 
-def http_json(path, method="GET", payload=None):
+def http_json(path, method="GET", payload=None, parse_json=True):
     data = None if payload is None else json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(f"{UI_URL}{path}", data=data, headers=HEADERS, method=method)
     with urllib.request.urlopen(req, timeout=15) as resp:
         body = resp.read()
-        return resp.status, (json.loads(body.decode("utf-8")) if body else None)
+        if not body or not parse_json:
+            return resp.status, None
+        return resp.status, json.loads(body.decode("utf-8"))
 
 
 def check_flow():
-    status, _ = http_json("/")
+    status, _ = http_json("/", parse_json=False)
     if status != 200:
         raise AssertionError(f"UI index returned {status}")
 

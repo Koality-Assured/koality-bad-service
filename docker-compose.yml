@@ -39,6 +39,9 @@ services:
       API_URL: http://api:8080
       CACHE_DIR: /cache
       REPORTS_DIR: /reports
+    volumes:
+      - localbench-cache:/cache
+      - localbench-reports:/reports
     depends_on: [api]
     networks: [internal]
 

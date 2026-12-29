@@ -1,0 +1,65 @@
+# Local-only training runtime. This file intentionally defines a single
+# internal container network with no published host ports and no host-facing
+# proxies. The stack has no external egress and is never deployed anywhere.
+#
+# Validate the boundary with:
+#   python tools/validate_boundary.py      (host-side config assertions)
+#   docker compose --profile validate up --exit-code-from validate validate
+#
+# Interactive browser access is intentionally NOT provided by this file; the
+# UI is reachable only from inside the internal network.
+
+name: koality-bad-service
+
+services:
+  api:
+    build: ./api
+    environment:
+      AUTH_TOKEN: localbench-dev-token-001
+      DB_PATH: /var/lib/localbench/reviews.db
+      REPORTS_DIR: /reports
+      SAMPLES_PATH: /data/samples.json
+    volumes:
+      - localbench-db:/var/lib/localbench
+      - localbench-reports:/reports
+      - ./data/samples.json:/data/samples.json:ro
+    networks: [internal]
+
+  ui:
+    build: ./ui
+    environment:
+      API_URL: http://api:8080
+      PORT: "3000"
+    depends_on: [api]
+    networks: [internal]
+
+  worker:
+    build: ./worker
+    environment:
+      API_URL: http://api:8080
+      CACHE_DIR: /cache
+      REPORTS_DIR: /reports
+    depends_on: [api]
+    networks: [internal]
+
+  validate:
+    profiles: ["validate"]
+    image: python:3.11-alpine
+    entrypoint: ["python", "-u", "/tools/validate_in_network.py"]
+    environment:
+      UI_URL: http://ui:3000
+      API_URL: http://api:8080
+      AUTH_TOKEN: localbench-dev-token-001
+    volumes:
+      - ./tools:/tools:ro
+    depends_on: [api, ui, worker]
+    networks: [internal]
+
+volumes:
+  localbench-db:
+  localbench-cache:
+  localbench-reports:
+
+networks:
+  internal:
+    internal: true

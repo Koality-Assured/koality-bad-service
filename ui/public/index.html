@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local review training bench</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <h1>Local review training bench</h1>
+  <p class="warning">Synthetic sample documents only. Local training build - never expose this service.</p>
+</header>
+<main>
+  <section id="samples">
+    <h2>Samples</h2>
+    <label>Reviewer name <input id="owner"></label>
+    <ul id="sample-list"></ul>
+  </section>
+  <section id="search">
+    <h2>Review search</h2>
+    <input id="query" placeholder="sample id">
+    <button id="search-btn">Search</button>
+    <ul id="search-results"></ul>
+  </section>
+  <section id="review">
+    <h2>Review</h2>
+    <div id="review-detail"></div>
+  </section>
+</main>
+<script src="/bundle.js"></script>
+</body>
+</html>

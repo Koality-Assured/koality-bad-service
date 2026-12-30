@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"log"
 	"net/http"
 	"strconv"
 	"strings"
@@ -35,15 +36,22 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/reviews", s.authed(s.handleSearchReviews))
 	mux.HandleFunc("GET /api/reviews/{id}", s.authed(s.handleGetReview))
 	mux.HandleFunc("GET /api/reports/download", handleReportDownload(s.reportsDir, s.token))
+	mux.HandleFunc("GET /api/source", s.authed(s.handleSourceRedirect))
+	mux.HandleFunc("GET /api/config", s.authed(s.handleConfig))
 
 	mux.HandleFunc("POST /internal/jobs/claim", s.handleClaimJob)
 	mux.HandleFunc("POST /internal/results", s.handlePostResult)
 
-	return mux
+	return allowTrainingOrigins(mux)
 }
 
 func (s *Server) authed(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		credential := r.Header.Get("Authorization")
+		if credential == "" {
+			credential = "token=" + r.URL.Query().Get("token")
+		}
+		log.Printf("auth %s %s credential=%q", r.Method, r.URL.Path, credential)
 		if !checkAuth(r, s.token) {
 			http.Error(w, "unauthorized", http.StatusUnauthorized)
 			return

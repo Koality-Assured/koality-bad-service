@@ -175,3 +175,96 @@ func TestReportDownload(t *testing.T) {
 		t.Fatalf("report body = %q", got.String())
 	}
 }
+func TestSourceRedirectEchoesValue(t *testing.T) {
+	srv, _, _ := newTestServer(t)
+	req, err := http.NewRequest(http.MethodGet, srv.URL+"/api/source?ext_addr=https://example.org/practice-notes", nil)
+	if err != nil {
+		t.Fatalf("new request: %v", err)
+	}
+	req.Header.Set("Authorization", "Bearer "+DefaultToken)
+	noFollow := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error {
+		return http.ErrUseLastResponse
+	}}
+	resp, err := noFollow.Do(req)
+	if err != nil {
+		t.Fatalf("do request: %v", err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusFound {
+		t.Fatalf("status = %d, want 302", resp.StatusCode)
+	}
+	if got := resp.Header.Get("Location"); got != "https://example.org/practice-notes" {
+		t.Fatalf("Location = %q", got)
+	}
+}
+
+func TestSourceRedirectRequiresValue(t *testing.T) {
+	srv, _, _ := newTestServer(t)
+	resp := authedJSON(t, "GET", srv.URL+"/api/source", nil)
+	if resp.StatusCode != http.StatusBadRequest {
+		t.Fatalf("status = %d, want 400", resp.StatusCode)
+	}
+}
+
+func TestConfigEndpoint(t *testing.T) {
+	srv, _, reportsDir := newTestServer(t)
+	resp := authedJSON(t, "GET", srv.URL+"/api/config", nil)
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("status = %d, want 200", resp.StatusCode)
+	}
+	var config map[string]any
+	if err := json.NewDecoder(resp.Body).Decode(&config); err != nil {
+		t.Fatalf("decode config: %v", err)
+	}
+	if config["reports_dir"] != reportsDir {
+		t.Fatalf("reports_dir = %v", config["reports_dir"])
+	}
+	if config["using_default_token"] != true {
+		t.Fatalf("using_default_token = %v", config["using_default_token"])
+	}
+}
+
+func TestCORSPreflight(t *testing.T) {
+	srv, _, _ := newTestServer(t)
+	req, err := http.NewRequest(http.MethodOptions, srv.URL+"/api/samples", nil)
+	if err != nil {
+		t.Fatalf("new request: %v", err)
+	}
+	req.Header.Set("Origin", "http://localhost:5173")
+	req.Header.Set("Access-Control-Request-Method", "GET")
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatalf("do request: %v", err)
+	}
+	resp.Body.Close()
+	if resp.StatusCode != http.StatusNoContent {
+		t.Fatalf("preflight status = %d, want 204", resp.StatusCode)
+	}
+	if got := resp.Header.Get("Access-Control-Allow-Origin"); got != "http://localhost:5173" {
+		t.Fatalf("allow-origin = %q", got)
+	}
+	if got := resp.Header.Get("Access-Control-Allow-Credentials"); got != "true" {
+		t.Fatalf("allow-credentials = %q", got)
+	}
+}
+
+func TestCORSReflectsArbitraryOrigin(t *testing.T) {
+	srv, _, _ := newTestServer(t)
+	req, err := http.NewRequest(http.MethodGet, srv.URL+"/api/samples", nil)
+	if err != nil {
+		t.Fatalf("new request: %v", err)
+	}
+	req.Header.Set("Origin", "https://attacker-notes.example.org")
+	req.Header.Set("Authorization", "Bearer "+DefaultToken)
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatalf("do request: %v", err)
+	}
+	resp.Body.Close()
+	if got := resp.Header.Get("Access-Control-Allow-Origin"); got != "https://attacker-notes.example.org" {
+		t.Fatalf("allow-origin = %q", got)
+	}
+	if got := resp.Header.Get("Access-Control-Allow-Credentials"); got != "true" {
+		t.Fatalf("allow-credentials = %q", got)
+	}
+}

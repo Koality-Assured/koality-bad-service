@@ -42,7 +42,8 @@ type samplesFile struct {
 
 // Store is the SQLite-backed state of the training service.
 type Store struct {
-	db *sql.DB
+	db     *sql.DB
+	dbPath string
 }
 
 // OpenStore opens (and creates) the local training database.
@@ -56,7 +57,7 @@ func OpenStore(path string) (*Store, error) {
 	if err != nil {
 		return nil, err
 	}
-	s := &Store{db: db}
+	s := &Store{db: db, dbPath: path}
 	if err := s.migrate(); err != nil {
 		db.Close()
 		return nil, err
@@ -86,6 +87,9 @@ CREATE TABLE IF NOT EXISTS reviews (
 );`)
 	return err
 }
+
+// Path returns the database file path backing this store.
+func (s *Store) Path() string { return s.dbPath }
 
 // Close releases the database handle.
 func (s *Store) Close() error { return s.db.Close() }
